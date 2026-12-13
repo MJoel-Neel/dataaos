@@ -1,46 +1,126 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+
+  <!-- SEO de base -->
+  <title>Démo AOS — Animations au scroll avec Animate On Scroll</title>
+  <meta name="description"
+    content="Démonstration interactive des animations au scroll d'AOS (Animate On Scroll) : fade, flip, zoom et slide. Contrôleur d'animations, exemple de code et documentation.">
+  <meta name="author" content="MJoel-Neel">
+  <meta name="theme-color" content="#0f172a">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Démo AOS — Animations au scroll">
+  <meta property="og:description" content="Découvrez et testez en direct les animations au scroll d'AOS.">
+  <meta property="og:url" content="https://github.com/MJoel-Neel/dataaos">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Démo AOS — Animations au scroll">
+  <meta name="twitter:description" content="Découvrez et testez en direct les animations au scroll d'AOS.">
+
+  <!-- Favicon temporaire (remplaçable) -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+
+  <!-- Styles -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="css/style.css">
 
-
-  <style>
-    div {
-      width: 300px;
-      height: 300px;
-      margin: 250px auto;
-      background-color: darkcyan;
-    }
-  </style>
+  <!-- Scripts (defer = chargés dans l'ordre après parsing) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+  <script src="js/main.js" defer></script>
 </head>
 
 <body>
-  <div data-aos="fade-up"></div>
-  <div data-aos="fade-down"></div>
-  <div data-aos="fade-right"></div>
-  <div data-aos="fade-left"></div>
-  <div data-aos="fade-up-left"></div>
-  <div data-aos="fade-up-right"></div>
-  <div data-aos="fade-down-left"></div>
-  <div data-aos="fade-down-right"></div>
-  <div data-aos="flip-up"></div>
-  <div data-aos="flip-down"></div>
-  <div data-aos="flip-left"></div>
-  <div data-aos="flip-right"></div>
-  <div data-aos="zoom-in"></div>
-  <div data-aos="zoom-down"></div>
-</body>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script>
-  AOS.init({
-    duration: 800,
-    offset: 120
-  });
-</script>
+  <header class="hero">
+    <div class="container">
+      <h1>Démo <span class="accent">AOS</span></h1>
+      <p class="lead">Animate On Scroll — donnez vie à vos pages au défilement.</p>
+      <a href="#animations" class="btn btn-primary">Voir les animations</a>
+    </div>
+  </header>
 
+  <main>
+    <section id="animations" class="section" aria-labelledby="animations-title">
+      <div class="container">
+        <h2 id="animations-title">Animations disponibles</h2>
+        <p>Faites défiler la page pour déclencher les animations. Chaque carte illustre une animation d'AOS.</p>
+
+        <div class="controls" role="group" aria-label="Contrôles des animations">
+          <button type="button" id="replay" class="btn">🔁 Rejouer les animations</button>
+          <button type="button" id="toggle" class="btn" aria-pressed="false">⏸️ Désactiver les animations</button>
+          <label class="control-label" for="duration">
+            Durée :
+            <select id="duration">
+              <option value="400">400 ms</option>
+              <option value="800" selected>800 ms</option>
+              <option value="1200">1200 ms</option>
+            </select>
+          </label>
+        </div>
+
+        <ul class="grid">
+          <!-- Fade -->
+          <li class="card" data-aos="fade-up" data-aos-delay="0"><span class="card-label">fade-up</span></li>
+          <li class="card" data-aos="fade-down" data-aos-delay="100"><span class="card-label">fade-down</span></li>
+          <li class="card" data-aos="fade-left" data-aos-delay="200"><span class="card-label">fade-left</span></li>
+          <li class="card" data-aos="fade-right" data-aos-delay="300"><span class="card-label">fade-right</span></li>
+          <li class="card" data-aos="fade-up-left" data-aos-delay="0"><span class="card-label">fade-up-left</span></li>
+          <li class="card" data-aos="fade-up-right" data-aos-delay="100"><span class="card-label">fade-up-right</span>
+          </li>
+          <li class="card" data-aos="fade-down-left" data-aos-delay="200"><span class="card-label">fade-down-left</span>
+          </li>
+          <li class="card" data-aos="fade-down-right" data-aos-delay="300"><span
+              class="card-label">fade-down-right</span></li>
+
+          <!-- Flip -->
+          <li class="card" data-aos="flip-up" data-aos-delay="0"><span class="card-label">flip-up</span></li>
+          <li class="card" data-aos="flip-down" data-aos-delay="100"><span class="card-label">flip-down</span></li>
+          <li class="card" data-aos="flip-left" data-aos-delay="200"><span class="card-label">flip-left</span></li>
+          <li class="card" data-aos="flip-right" data-aos-delay="300"><span class="card-label">flip-right</span></li>
+
+          <!-- Zoom / Slide -->
+          <li class="card" data-aos="zoom-in" data-aos-delay="0"><span class="card-label">zoom-in</span></li>
+          <li class="card" data-aos="zoom-out" data-aos-delay="100"><span class="card-label">zoom-out</span></li>
+          <li class="card" data-aos="slide-up" data-aos-delay="200"><span class="card-label">slide-up</span></li>
+          <li class="card" data-aos="slide-down" data-aos-delay="300"><span class="card-label">slide-down</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="usage" class="section section-alt" aria-labelledby="usage-title">
+      <div class="container">
+        <h2 id="usage-title">Comment utiliser AOS</h2>
+        <p>Ajoutez la bibliothèque à votre page, décorez vos éléments d'un attribut <code>data-aos</code> et
+          initialisez-la en JavaScript.</p>
+
+        <pre><code><span class="tag">&lt;link</span> <span class="attr">rel</span>=<span class="str">"stylesheet"</span> <span class="attr">href</span>=<span class="str">"https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"</span><span class="tag">&gt;</span>
+
+<span class="tag">&lt;div</span> <span class="attr">data-aos</span>=<span class="str">"fade-up"</span><span class="tag">&gt;</span>Mon contenu<span class="tag">&lt;/div&gt;</span>
+
+<span class="tag">&lt;script</span> <span class="attr">src</span>=<span class="str">"https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"</span><span class="tag">&gt;&lt;/script&gt;</span>
+<span class="tag">&lt;script&gt;</span>
+  AOS.init({ duration: 800, offset: 120 });
+<span class="tag">&lt;/script&gt;</span></code></pre>
+
+        <p class="docs-link">
+          📚 Documentation officielle :
+          <a href="https://michalsnik.github.io/aos/" target="_blank"
+            rel="noopener noreferrer">michalsnik.github.io/aos</a>
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Démo AOS — Projet pédagogique. Voir le <a href="docs/GUIDE_UTILISATION.md">guide d'utilisation</a>.</p>
+    </div>
+  </footer>
+</body>
 
 </html>
